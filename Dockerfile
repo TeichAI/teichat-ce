@@ -48,8 +48,8 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-# Copy all node_modules for Prisma CLI
-COPY --from=builder /app/node_modules ./node_modules
+# Copy runtime dependencies and keep them writable for the non-root app user.
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
 
 # Copy Prisma files for migrations
 COPY --from=builder /app/prisma ./prisma

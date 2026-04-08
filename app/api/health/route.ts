@@ -32,7 +32,6 @@ export async function GET() {
       await redis.ping();
       checks.redis = { status: "healthy", latency_ms: Date.now() - redisStart };
     } catch (e) {
-      healthy = false;
       checks.redis = {
         status: "unhealthy",
         latency_ms: Date.now() - redisStart,

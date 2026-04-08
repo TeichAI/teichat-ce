@@ -40,6 +40,8 @@ The included [`docker-compose.yml`](docker-compose.yml) is the recommended self-
 
 Fill in `.env` before starting the stack. Set the public `APP_URL`, provide `AUTH_SECRET` and `APP_SECRET`, and add the model provider keys you want to reference from the admin panel. If needed, you can also change the `POSTGRES_*`, `MINIO_ROOT_*`, bucket, and exposed port values. The compose stack derives its internal `DATABASE_URL`, `REDIS_URL`, and `S3_ENDPOINT` values automatically, so the host-style defaults in `.env.example` still make sense for non-Docker local development.
 
+On container startup, Teichat syncs the Prisma schema with `prisma db push --skip-generate`. The Prisma client is generated during image build, and the container health check only gates on the app process and Postgres readiness. Redis is still reported by `/api/health`, but a Redis outage no longer marks the app container unhealthy by itself.
+
 ```bash
 cp .env.example .env
 docker compose pull
