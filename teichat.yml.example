@@ -1,0 +1,44 @@
+# Legacy migration helper:
+# New installs can configure Teichat from the admin panel after onboarding.
+# To import this file into the database, run `npm run migrateConfig`.
+auth:
+  registration: false
+  guestMode: true
+
+features:
+  search: true
+  code_execution: true
+  uploads: true
+
+company_order:
+  - "MiniMax"
+  - "Google"
+  - "Open Router"
+
+endpoints:
+  - name: "OpenRouter"
+    url: "https://openrouter.ai/api/v1"
+    key_env: "OPENROUTER_API_KEY"
+    models:
+      - id: "minimax/minimax-m2.1"
+        display_name: "MiniMax M2.1"
+        noAuth: true
+        company: "MiniMax"
+        company_logo: "/icons/minimax-color.png"
+      - id: "google/gemini-2.5-flash"
+        display_name: "Gemini 2.5 Flash"
+        thinking: true
+        company: "Google"
+        company_logo: "/icons/google.png"
+      - id: "openrouter/openrouter/hunter-alpha"
+        display_name: "Hunter Alpha"
+        new: true
+        company: "Open Router"
+        company_logo: "/icons/openrouter.png"
+        stealth: true
+      # privacyWarning: true shows the same yellow banner as stealth (without implying a stealth route)
+      - id: "google/gemini-2.5-flash-lite"
+        display_name: "Gemini 2.5 Flash Lite"
+        # legacy: true
+        company: "Google"
+        company_logo: "/icons/google.png"

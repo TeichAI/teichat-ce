@@ -1,0 +1,60 @@
+name: Feature request
+description: Propose a new capability or improvement for Teichat CE
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for product or developer-experience improvements. Keep the problem statement concrete so the request can be evaluated against Teichat CE’s current scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what is missing today?
+      placeholder: Describe the user need, workflow gap, or limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like to happen?
+      placeholder: Describe the behavior, UI, API, or configuration change you want.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What workarounds or other approaches have you considered?
+      placeholder: Existing config, external tooling, manual steps, or alternate designs.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Teichat is this request mostly about?
+      options:
+        - Chat experience
+        - Authentication and accounts
+        - Configuration
+        - Providers and models
+        - Search, uploads, or code execution
+        - Self-hosting and deployment
+        - Developer experience
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Expected impact
+      description: Who benefits and how?
+      placeholder: Explain the practical value of the request.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Add mockups, examples, prior art, or related issues if helpful.
+

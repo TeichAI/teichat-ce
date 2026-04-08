@@ -1,0 +1,65 @@
+name: Help or support
+description: Ask for help with setup, configuration, deployment, or usage
+title: "[Support]: "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when you need help getting Teichat CE working as expected. For confirmed defects, use the bug report form instead.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the setup task, workflow, or outcome you are trying to achieve.
+      placeholder: I am trying to...
+    validations:
+      required: true
+  - type: textarea
+    id: blocker
+    attributes:
+      label: What is blocking you?
+      description: Explain the point where you got stuck.
+      placeholder: Describe the command, page, config, or behavior you need help with.
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Setup type
+      options:
+        - Docker Compose
+        - Local development
+        - Reverse proxy or production deployment
+        - Configuration only
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: Include the versions and services involved.
+      placeholder: |
+        - Teichat commit or image tag:
+        - Hosting environment:
+        - Database:
+        - Redis:
+        - S3-compatible storage:
+        - OS:
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Relevant docs or config reviewed
+      description: Mention the docs, config, or examples you already checked.
+      placeholder: README, docs/configuration.md, `.env.example`, `teichat.yml.example`, etc.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors, logs, or screenshots
+      description: Paste the relevant output or screenshots.
+      render: shell
+

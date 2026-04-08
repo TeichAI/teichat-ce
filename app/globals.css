@@ -1,0 +1,553 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Clean Dark Background */
+  --color-background: #0F0F12;
+  --color-foreground: #EBEBEF;
+
+  /* Neutral Sidebar */
+  --color-sidebar: #111114;
+  --color-sidebar-light: #1A1A1E;
+  --color-sidebar-hover: #222226;
+  --color-sidebar-border: #1E1E22;
+
+  /* Orange Accents */
+  --color-primary: #F07C38;
+  --color-primary-hover: #F5934F;
+  --color-primary-foreground: #0F0F12;
+  --color-accent: #FFB87A;
+  --color-accent-foreground: #0F0F12;
+
+  /* Surface Colors */
+  --color-card: #151518;
+  --color-card-foreground: #EBEBEF;
+  --color-popover: #19191D;
+  --color-popover-foreground: #EBEBEF;
+
+  /* Borders & Inputs */
+  --color-border: #222226;
+  --color-input: #19191D;
+  --color-input-border: #2C2C32;
+  --color-ring: #F07C38;
+
+  /* Secondary & Muted */
+  --color-secondary: #1A1A1E;
+  --color-secondary-foreground: #EBEBEF;
+  --color-muted: #1A1A1E;
+  --color-muted-foreground: #8E8E96;
+
+  /* Destructive */
+  --color-destructive: #E55B5B;
+  --color-destructive-foreground: #EBEBEF;
+
+  /* Radius */
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  :root {
+    --font-plus-jakarta: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-jetbrains-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    height: 100%;
+    overflow: hidden;
+    /* Prevent pull-to-refresh on mobile */
+    overscroll-behavior: none;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    height: 100%;
+    overflow: hidden;
+    /* Safe area support for notched devices */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  @media (max-width: 640px) {
+    ::-webkit-scrollbar {
+      width: 3px;
+      height: 3px;
+    }
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2C2C32;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3A3A40;
+  }
+
+  /* Prevent over-scrolling on the main scroll containers */
+  .chat-messages-container {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Improve touch targets on mobile */
+  @media (max-width: 640px) {
+    button, a, input, textarea, select {
+      min-height: 44px;
+    }
+
+    /* Exception for inline buttons that should remain small */
+    button[size="icon"], .inline-btn {
+      min-height: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Glass effect for cards */
+  .glass-card {
+    background: rgba(21, 21, 24, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #EBEBEF 0%, #F07C38 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Sidebar gradient */
+  .sidebar-gradient {
+    background: linear-gradient(180deg, #151518 0%, #111114 100%);
+  }
+
+  /* Pill button style */
+  .pill-button {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .pill-button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Input focus glow */
+  .input-glow:focus-within {
+    box-shadow: 0 0 0 2px rgba(240, 124, 56, 0.15);
+  }
+
+  /* Subtle pattern background for auth */
+  .auth-pattern {
+    background-color: #0F0F12;
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(240, 124, 56, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(240, 124, 56, 0.02) 0%, transparent 50%),
+      linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 50px 50px, 50px 50px;
+  }
+
+  /* Message styles */
+  .message-user {
+    background: rgba(240, 124, 56, 0.06);
+  }
+
+  .message-assistant {
+    background: transparent;
+  }
+
+  .markdown-renderer {
+    line-height: 1.75;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .markdown-renderer > *:first-child {
+    margin-top: 0 !important;
+  }
+
+  .markdown-renderer > *:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .markdown-renderer .katex {
+    font-size: 1.05em;
+  }
+
+  .markdown-renderer .katex-display {
+    margin: 1rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .markdown-renderer span.katex {
+    padding: 0 0.15em;
+  }
+
+  .markdown-renderer th {
+    white-space: nowrap;
+  }
+
+  .markdown-renderer td {
+    vertical-align: top;
+  }
+
+  .markdown-renderer li > p {
+    margin: 0;
+  }
+
+  .markdown-renderer li > ul,
+  .markdown-renderer li > ol {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  /* Code block container styling */
+  .group\/codeblock {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .group\/codeblock:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Code block scrollbar */
+  .group\/codeblock ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .group\/codeblock ::-webkit-scrollbar-track {
+    background: #0d0d0f;
+    border-radius: 4px;
+  }
+
+  .group\/codeblock ::-webkit-scrollbar-thumb {
+    background: #2a2a2e;
+    border-radius: 4px;
+  }
+
+  .group\/codeblock ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a3e;
+  }
+
+  .group\/codeblock ::-webkit-scrollbar-corner {
+    background: #0d0d0f;
+  }
+
+  /* Artifact card styles */
+  .artifact-card {
+    box-shadow:
+      0 2px 12px rgba(0, 0, 0, 0.2),
+      0 0 0 1px rgba(240, 124, 56, 0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .artifact-card:hover {
+    box-shadow:
+      0 4px 20px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(240, 124, 56, 0.08);
+    transform: translateY(-1px);
+  }
+
+  /* Artifact panel slide-in animation */
+  .artifact-panel-enter {
+    animation: artifactPanelEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .artifact-panel-exit {
+    animation: artifactPanelExit 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes artifactPanelEnter {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes artifactPanelExit {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+
+  /* Panel shadow and border glow */
+  .artifact-panel-enter,
+  .artifact-panel-exit {
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .artifact-panel-enter::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent 0%, var(--color-primary) 50%, transparent 100%);
+    opacity: 0.2;
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.35; }
+  }
+
+  /* Resize handle styling */
+  .resize-handle {
+    position: absolute;
+    left: -2px;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    cursor: col-resize;
+    z-index: 20;
+    transition: background-color 0.15s ease;
+  }
+
+  .resize-handle:hover {
+    background: linear-gradient(180deg, transparent 0%, rgba(240, 124, 56, 0.3) 50%, transparent 100%);
+  }
+
+  .resize-handle:active,
+  .resize-handle.resizing {
+    background: linear-gradient(180deg, transparent 0%, rgba(240, 124, 56, 0.5) 50%, transparent 100%);
+  }
+
+  /* HTML preview iframe styling */
+  .artifact-card iframe {
+    border-radius: 8px;
+    background: white;
+  }
+
+  /* Artifact expanded overlay */
+  .artifact-card.fixed {
+    animation: expandArtifact 0.3s ease-out;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.7);
+  }
+
+  @keyframes expandArtifact {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Mobile artifact panel animations */
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-slide-out-right {
+    animation: slideOutRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-fade-out {
+    animation: fadeOut 0.3s ease-out forwards;
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideOutRight {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  /* Stagger animation delays */
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+
+  /* Safe area utilities for notched devices (iPhone X+, etc.) */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-left {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .safe-area-right {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .h-safe-area-bottom {
+    height: env(safe-area-inset-bottom);
+  }
+
+  /* Hide scrollbar utility */
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Touch feedback utility */
+  .touch-feedback {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .touch-feedback:active {
+    opacity: 0.7;
+  }
+
+  /* Prevent text selection on interactive elements */
+  .select-none-touch {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Toast styling overrides */
+  .react-hot-toast {
+    font-family: var(--font-plus-jakarta), sans-serif;
+  }
+
+  .react-hot-toast > div {
+    backdrop-filter: blur(12px) !important;
+  }
+
+  .react-hot-toast > div:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Toast icon styling */
+  .react-hot-toast-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Error toast icon background */
+  .react-hot-toast[data-type="error"] .react-hot-toast-icon {
+    background: rgba(229, 91, 91, 0.15);
+  }
+
+  /* Success toast icon background */
+  .react-hot-toast[data-type="success"] .react-hot-toast-icon {
+    background: rgba(240, 124, 56, 0.15);
+  }
+
+  /* Toast close button */
+  .react-hot-toast-close {
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+  }
+
+  .react-hot-toast-close:hover {
+    opacity: 1;
+  }
+}
